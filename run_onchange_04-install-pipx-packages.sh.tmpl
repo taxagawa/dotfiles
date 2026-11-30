@@ -1,0 +1,23 @@
+#!/bin/bash
+# personal: {{ .personal }}
+# Re-runs when this script or personal flag changes (chezmoi run_onchange)
+# Python CLI tools installed into isolated virtualenvs via pipx (pipx itself comes from Brewfile)
+set -euo pipefail
+
+if ! command -v pipx &>/dev/null; then
+  echo "pipx not found; skipping pipx packages" >&2
+  exit 0
+fi
+
+packages=(
+{{- if not .personal }}
+  tccli  # Tencent Cloud CLI (work only)
+{{- end }}
+)
+
+installed="$(pipx list --short 2>/dev/null | awk '{print $1}')"
+for pkg in "${packages[@]+"${packages[@]}"}"; do
+  if ! grep -qx "$pkg" <<<"$installed"; then
+    pipx install "$pkg"
+  fi
+done

@@ -14,7 +14,8 @@ This will:
 3. Install zplug (zsh plugin manager)
 4. Install Claude Code CLI
 5. Install runtime versions via mise (if mise is available)
-6. Deploy all configuration files
+6. Install Python CLI tools via pipx (work machines: tccli)
+7. Deploy all configuration files
 
 ## Post-setup
 
@@ -102,7 +103,7 @@ chezmoi update    # Pull and apply latest changes
 | `.chezmoitemplates/Brewfile` | Homebrew packages (personal flag controls app selection) |
 | `.git-hooks/` | Git hooks (gitleaks pre-commit) |
 | `.github/workflows/` | CI (chezmoi apply test on macOS) |
-| `run_onchange_*.sh.tmpl` | chezmoi scripts (package install, git hooks setup) |
+| `run_onchange_*.sh.tmpl` | chezmoi scripts (package install, git hooks setup, mise runtimes, pipx packages) |
 | `run_once_*.sh` | One-time setup scripts (zplug, Claude Code CLI) |
 | `CLAUDE.md` | Claude Code project instructions |
 

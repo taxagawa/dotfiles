@@ -47,6 +47,7 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 ├── run_onchange_01-install-packages.sh.tmpl
 ├── run_onchange_02-setup-git-hooks.sh.tmpl
 ├── run_onchange_03-install-mise-runtimes.sh.tmpl
+├── run_onchange_04-install-pipx-packages.sh.tmpl  # pipx tools (tccli on work machines)
 ├── run_once_02-install-zplug.sh
 └── run_once_03-install-claude-code.sh
 ```

@@ -44,6 +44,7 @@ brew "direnv"
 brew "mycli"
 # brew "mysql-client"  # Requires LLVM source build on macOS 13 Intel
 brew "pgcli"
+brew "pipx"
 brew "shellcheck"
 
 # Kubernetes
